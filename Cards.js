@@ -2,7 +2,7 @@ import React, {useState, useEffect} from "react";
 import {View, Text, TextInput, TouchableOpacity} from "react-native";
 
 import{db, auth } from "./firebaseConfig";
-import{collection, addDoc, getDocs } from "firebase/firestore";
+import{collection, addDoc, getDocs, deleteDoc, doc } from "firebase/firestore";
 
 export default function Cards() {
     const [provider, setProvider] = useState("");
@@ -52,6 +52,19 @@ const addCard = async () => {
         setCardNumber("");
         setMessage("Card added successfully!");
         loadCards();
+
+    } catch (error) {
+        setMessage(error.message);
+    }
+};
+
+const deleteCard = async (id) => {
+    try {
+        await deleteDoc(doc(db, "users", userId, "cards", id));
+
+        setMessage("Card deleted successfully!");
+        loadCards();
+
     } catch (error) {
         setMessage(error.message);
     }
@@ -108,12 +121,20 @@ return (
       <Text style={styles.heading}>My Saved Cards</Text>
 
       {cards.map((card) => (
-        <View key={card.id} style={styles.card}>
-          <Text style={styles.cardTitle}>{card.provider}</Text>
-          <Text>{card.cardType}</Text>
-          <Text>Reference: {card.cardNumber}</Text>
-        </View>
-      ))}
+    <View key={card.id} style={styles.card}>
+        <Text style={styles.cardTitle}>{card.provider}</Text>
+        <Text>{card.cardType}</Text>
+        <Text>Reference: {card.cardNumber}</Text>
+
+        <TouchableOpacity
+            style={styles.deleteButton}
+            onPress={() => deleteCard(card.id)}
+        >
+            <Text style={styles.buttonText}>Delete Card</Text>
+        </TouchableOpacity>
+
+    </View>
+))}
 
     </View>
   );
@@ -168,6 +189,13 @@ const styles = {
     color: "#23965C",
     marginBottom: 8
   },
+
+  deleteButton: {
+    backgroundColor: "#C0392B",
+    padding: 10,
+    borderRadius: 8,
+    marginTop: 15
+},
 
   message: {
     textAlign: "center",
