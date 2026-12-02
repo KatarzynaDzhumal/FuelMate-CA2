@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView,} fro
 import Login from "./Login";
 import {auth} from "./firebaseConfig";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import Cards from "./Cards";
 
 export default function App() {
   const [screen, setScreen] = useState("Home");
@@ -80,12 +81,7 @@ export default function App() {
           </View>
         )}
 
-        {screen === "Cards" && (
-          <View>
-            <Text style={styles.heading}>My Cards</Text>
-            <Text>Your saved cards will appear here.</Text>
-          </View>
-        )}
+        {screen === "Cards" && <Cards />}
 
         {screen === "Stations" && (
           <View>
