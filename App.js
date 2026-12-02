@@ -1,8 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView,} from "react-native";
+import Login from "./Login";
+import {auth} from "./firebaseConfig";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 
 export default function App() {
   const [screen, setScreen] = useState("Home");
+  const [user,setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect( () => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  if (loading) {
+    return <Text>Loading...</Text>
+  }
+
+  if (!user) {
+    return <Login />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -90,7 +111,16 @@ export default function App() {
         {screen === "Profile" && (
           <View>
             <Text style={styles.heading}>My Profile</Text>
-            <Text>Manage your account and settings.</Text>
+            <Text>Email: {user.email}</Text>
+
+            <TouchableOpacity
+              style={styles.card}
+              onPress={async () => {
+                await signOut (auth);
+                setScreen("Home");
+              }}>
+               <Text style={styles.cardTitle}>Log Out</Text>
+              </TouchableOpacity>
           </View>
         )}
 
