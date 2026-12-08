@@ -5,6 +5,8 @@ import {auth} from "./firebaseConfig";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import Cards from "./Cards";
 import Spending from "./Spending";
+import Compare from "./Compare";
+import Profile from "./Profile";
 
 export default function App() {
   const [screen, setScreen] = useState("Home");
@@ -93,14 +95,10 @@ export default function App() {
 
         {screen === "Spending" && <Spending />}
 
-        {screen === "Compare" && (
-          <View>
-            <Text style={styles.heading}>Compare Fuel Prices</Text>
-            <Text>Compare fuel prices and calculate savings.</Text>
-          </View>
-        )}
+        {screen === "Compare" && <Compare />}
 
-        {screen === "Profile" && (
+        {screen === "Profile" && <Profile />}
+
           <View>
             <Text style={styles.heading}>My Profile</Text>
             <Text>Email: {user.email}</Text>
@@ -114,7 +112,6 @@ export default function App() {
                <Text style={styles.cardTitle}>Log Out</Text>
               </TouchableOpacity>
           </View>
-        )}
 
       </ScrollView>
 
