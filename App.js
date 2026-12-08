@@ -7,6 +7,7 @@ import Cards from "./Cards";
 import Spending from "./Spending";
 import Compare from "./Compare";
 import Profile from "./Profile";
+import Stations from "./Stations";
 
 export default function App() {
   const [screen, setScreen] = useState("Home");
@@ -86,12 +87,7 @@ export default function App() {
 
         {screen === "Cards" && <Cards />}
 
-        {screen === "Stations" && (
-          <View>
-            <Text style={styles.heading}>Find Stations</Text>
-            <Text>Find petrol stations near you.</Text>
-          </View>
-        )}
+        {screen === "Stations" && <Stations />}
 
         {screen === "Spending" && <Spending />}
 
