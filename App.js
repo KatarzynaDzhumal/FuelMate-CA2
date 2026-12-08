@@ -4,6 +4,7 @@ import Login from "./Login";
 import {auth} from "./firebaseConfig";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import Cards from "./Cards";
+import Spending from "./Spending";
 
 export default function App() {
   const [screen, setScreen] = useState("Home");
@@ -90,12 +91,7 @@ export default function App() {
           </View>
         )}
 
-        {screen === "Spending" && (
-          <View>
-            <Text style={styles.heading}>Fuel Spending</Text>
-            <Text>View and manage your fuel spending.</Text>
-          </View>
-        )}
+        {screen === "Spending" && <Spending />}
 
         {screen === "Compare" && (
           <View>
