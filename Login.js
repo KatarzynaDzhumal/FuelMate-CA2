@@ -1,26 +1,26 @@
-import React, {useState}from "react";
-import {View, Text, TextInput, TouchableOpacity} from "react-native";
+import React, { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity } from "react-native";
 
-import{auth} from "./firebaseConfig";
-import{createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth";
+import { auth } from "./firebaseConfig";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 
-export default function Login(){
-    const[email, setEmail] = useState("")
-    const[password, setPassword] = useState("")
-    const[message, setMessage] = useState("")
+export default function Login() {
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const [message, setMessage] = useState("")
 
-    const register = async () =>{
-        try{
-         await createUserWithEmailAndPassword(auth, email.trim(), password);
-         setMessage("Account has been created successfully!");
+    const register = async () => {
+        try {
+            await createUserWithEmailAndPassword(auth, email.trim(), password);
+            setMessage("Account has been created successfully!");
         } catch (error) {
             setMessage(error.message);
         }
     };
-    const login = async () =>{
-        try{
-         await createUserWithEmailAndPassword(auth, email.trim(), password);
-         setMessage("Login successsful!");
+    const login = async () => {
+        try {
+            await signInWithEmailAndPassword(auth, email.trim(), password);
+            setMessage("Login successful!");
         } catch (error) {
             setMessage(error.message);
         }
@@ -34,29 +34,29 @@ export default function Login(){
 
             <Text>Email Adddress</Text>
             <TextInput
-             style={styles.input}
-             placeholder="Enter your email"
-             value={email}
-             onChangeText={setEmail}
-             autoCapitalize="none"
-             keyboardType="email-address"
+                style={styles.input}
+                placeholder="Enter your email"
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                keyboardType="email-address"
             />
 
             <Text>Password</Text>
             <TextInput
-             style={styles.input}
-             placeholder="Enter your password"
-             value={password}
-             onChangeText={setPassword}
-             secureTextEntry
+                style={styles.input}
+                placeholder="Enter your password"
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
             />
-            
+
             <TouchableOpacity style={styles.button} onPress={login}>
-              <Text style={styles.buttononText}>Log In</Text>
+                <Text style={styles.buttononText}>Log In</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={register}>
-              <Text style={styles.buttononText}>Register</Text>
+                <Text style={styles.buttononText}>Register</Text>
             </TouchableOpacity>
 
             <Text style={styles.message}>{message}</Text>
